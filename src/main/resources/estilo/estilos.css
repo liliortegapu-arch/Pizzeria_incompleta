@@ -1,0 +1,162 @@
+
+/* =========================
+   ESTILO GENERAL
+   ========================= */
+
+.anchor-pane,
+.stack-pane {
+    -fx-background-color: #FCEFD8;
+    -fx-font-family: "Consolas";
+}
+
+.label {
+    -fx-font-family: "Consolas";
+}
+
+.cabecera {
+    -fx-font-family: "Consolas";
+    -fx-font-weight: bold;
+}
+
+
+/* =========================
+   TABLA
+   ========================= */
+
+.table-view {
+    -fx-background-color: #FCEFD8;
+    -fx-font-family: "Consolas";
+    -fx-table-cell-border-color: #E5CDB0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #A81616;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FFF9EF;
+}
+
+
+/* =========================
+   MENÚ
+   ========================= */
+
+.vbox-menu {
+    -fx-background-color: #FDFBF7;
+
+    -fx-alignment: center;
+}
+
+.menuBox {
+    -fx-background-color: #A81616;
+}
+
+.vbox-concolor {
+    -fx-background-color: #A81616;
+
+    -fx-padding: 15px;
+}
+
+.vbox-concolor .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+
+/* =========================
+   SCROLLPANE
+   ========================= */
+
+.scroll-pane {
+    -fx-background-color: #FCEFD8;
+    -fx-background-radius: 15px;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #FCEFD8;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #A81616;
+    -fx-background-radius: 10px;
+}
+
+
+/* =========================
+   BOTONES DEL MENÚ
+   ========================= */
+
+.boton-menu {
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 12px;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-color: #A81616;
+    -fx-background-radius: 25px;
+    -fx-cursor: hand;
+}
+
+.boton-menu:hover {
+    -fx-background-color: #800000;
+}
+
+.boton-menu:armed {
+    -fx-background-color: #5C0000;
+}
+
+
+/* =========================
+   BOTONES GENERALES
+   ========================= */
+.boon-aceptar{
+
+    -fx-background-color: #1dcf3b;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-background-radius: 12px;
+
+}
+.button {
+    -fx-background-color: #A81616;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-background-radius: 12px;
+}
+
+.button:hover {
+    -fx-background-color: darkred;
+}
+
+.button:armed {
+    -fx-background-color: black;
+}
+
+
+/* =========================
+   BOTONES SOLO CON ICONOS
+   ========================= */
+
+.botonIcono {
+    -fx-background-color: transparent;
+    -fx-text-fill: #800000;
+    -fx-font-size: 15px;
+    -fx-cursor: default;
+    -fx-background-radius: 12px;
+}
+
+.botonIcono:hover,
+.botonIcono:armed {
+    -fx-background-color: transparent;
+}
