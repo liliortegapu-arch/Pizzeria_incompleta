@@ -7,7 +7,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
@@ -19,28 +22,29 @@ import java.sql.SQLException;
 public class ControllerRegistro {
 
     @FXML
-    FontIcon iconoN = new FontIcon(FontAwesomeSolid.ID_CARD);
+    private FontIcon iconoN = new FontIcon(FontAwesomeSolid.ID_CARD);
 
     @FXML
-    FontIcon iconoU = new FontIcon(FontAwesomeSolid.USER);
+    private FontIcon iconoU = new FontIcon(FontAwesomeSolid.USER);
 
     @FXML
-    FontIcon iconoC = new FontIcon(FontAwesomeSolid.ENVELOPE);
+    private FontIcon iconoC = new FontIcon(FontAwesomeSolid.ENVELOPE);
 
     @FXML
-    FontIcon iconoP = new FontIcon(FontAwesomeSolid.LOCK);
+    private FontIcon iconoP = new FontIcon(FontAwesomeSolid.LOCK);
 
     @FXML
-    FontIcon iconoV = new FontIcon(FontAwesomeSolid.LOCK);
+    private FontIcon iconoV = new FontIcon(FontAwesomeSolid.LOCK);
 
     @FXML
-    Button iconoNomApe, iconoUsuario, iconoCorreo, iconoContrasenia, iconoConValidar;
+    private Button iconoNomApe, iconoUsuario, iconoCorreo,
+            iconoContrasenia, iconoConValidar;
 
     @FXML
-    TextField nombre, usuario, correo;
+    private TextField nombre, usuario, correo;
 
     @FXML
-    PasswordField password, passwordConfirm;
+    private PasswordField password, passwordConfirm;
 
 
     @FXML
@@ -70,7 +74,11 @@ public class ControllerRegistro {
     }
 
 
+    //Registro
+    @FXML
     public void botonRegistrarse(ActionEvent actionEvent) throws SQLException {
+
+        UsuarioDAO userDAO = new UsuarioDAO(new ConexionBD());
 
         String nom = nombre.getText().trim();
         String usu = usuario.getText().trim();
@@ -79,124 +87,129 @@ public class ControllerRegistro {
         String passConfi = passwordConfirm.getText().trim();
 
 
+        // Validación del nombre
         if (nom.isBlank() || nom.length() < 5) {
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("El nombre debe tener al menos 5 caracteres");
-            alert.showAndWait();
-
+            mostrarAlerta("Error", "El nombre debe tener al menos 5 caracteres.");
+            nombre.requestFocus();
             return;
+
         }
 
 
+        // Validación del usuario
         if (usu.isBlank() || usu.length() < 3) {
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("El usuario debe tener al menos 3 caracteres");
-            alert.showAndWait();
+            mostrarAlerta("Error", "El usuario debe tener al menos 3 caracteres.");
+            usuario.requestFocus();
+            return;
 
+        }
+
+        if (userDAO.consultarPorUsuario(usu)) {
+
+            System.out.println("Ese usuario ya existe.");
             return;
         }
 
 
+        // Validación del correo
         if (mail.isBlank()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("El correo no puede estar en blanco");
-            alert.showAndWait();
+
+            mostrarAlerta("Error", "El correo no puede estar en blanco.");
+            correo.requestFocus();
             return;
+
         }
 
         if (!mail.contains("@") || !mail.contains(".")) {
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("El campo tiene que ser un correo válido");
-            alert.showAndWait();
-
+            mostrarAlerta("Error", "Introduce una dirección de correo válida.");
+            correo.requestFocus();
             return;
+
         }
 
 
+        // Validación de la contraseña
         if (pass.isBlank() || pass.length() < 6) {
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("La contraseña debe tener al menos 6 caracteres");
-            alert.showAndWait();
-
+            mostrarAlerta("Error", "La contraseña debe tener al menos 6 caracteres.");
+            password.requestFocus();
             return;
+
         }
 
 
+        // Confirmación de la contraseña
         if (!passConfi.equals(pass)) {
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Las contraseñas no coinciden");
-            alert.showAndWait();
-
+            mostrarAlerta("Error", "Las contraseñas no coinciden.");
+            passwordConfirm.requestFocus();
             return;
+
         }
 
-        try{
-            UsuarioEntity ue = new UsuarioEntity();
 
-            ue.setNombre(nom);
-            ue.setUsuario(usu);
-            ue.setEmail(mail);
-            ue.setPassword(pass);
-            
-            boolean resultado = false;
+        // Creación del usuario
+        UsuarioEntity ue = new UsuarioEntity(0, nom, usu, mail, pass, "cliente", true);
 
-            resultado = UsuarioDAO.registrarUsuario(ue);
+
+
+        // Registro en la base de datos
+        try {
+
+            boolean resultado = userDAO.registrarUsuario(ue);
 
             if (resultado) {
 
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Registro correcto");
-                alert.setHeaderText(null);
-                alert.setContentText("Usuario registrado correctamente");
-                alert.showAndWait();
+                mostrarAlerta("Registro correcto", "Usuario registrado correctamente.");
 
-                nombre.clear();
-                usuario.clear();
-                correo.clear();
-                password.clear();
-                passwordConfirm.clear();
+                limpiarCampos();
 
             } else {
 
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Error");
-                alert.setHeaderText(null);
-                alert.setContentText("No se ha podido registrar el usuario");
-                alert.showAndWait();
+                mostrarAlerta("Error", "No se ha podido registrar el usuario.");
 
             }
 
         } catch (SQLException e) {
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Error al registrar el usuario. Comprueba los datos.");
-            alert.showAndWait();
+            mostrarAlerta("Error", "Error al registrar el usuario. Comprueba los datos.");
 
-            e.printStackTrace();
         }
 
     }
 
 
+    // metodo para mostrar las alertas
+    private void mostrarAlerta(String titulo, String mensaje) {
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+
+        alert.showAndWait();
+
+    }
+
+
+    // Limpiar los campos del formulario
+    private void limpiarCampos() {
+
+        nombre.clear();
+        usuario.clear();
+        correo.clear();
+        password.clear();
+        passwordConfirm.clear();
+
+    }
+
+
+    // Volver a la pantalla de inicio de sesión
+    @FXML
     public void botonVolver(ActionEvent actionEvent) throws IOException {
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/pizzerialili/inicio-sesion.fxml"));
@@ -211,4 +224,5 @@ public class ControllerRegistro {
         stage.show();
 
     }
+
 }

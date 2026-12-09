@@ -75,7 +75,7 @@ public class ControllerLogin {
             stage.setScene(scene);
             stage.show();
 
-        } else if (usuario.getTipo().equalsIgnoreCase("Usuario")) {
+        } else  {
 
             System.out.println("Bienvenido Usuario");
 
